@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Profil{% endblock %}
+{% block content %}<div class="wrap sec narrow"><h1 class="pg">Profil &amp; Demo</h1>
+<p>VELORA adalah platform perdagangan bunga sirkular berbasis prareservasi dan quality control. Bukan florist biasa, bukan donasi bunga, dan bukan marketplace generik.</p>
+<p class="muted">Tim Immunia · Institut Teknologi Bandung · Indonesia Entrepreneur Festival 2026.</p>
+<div class="panel"><h3>Jelajahi Demo VELORA (±2 menit)</h3>
+<ol class="small"><li>Buka Marketplace, pilih produk, tambah ke keranjang.</li><li>Buat Reservasi atau selesaikan simulasi checkout, catat ID.</li><li>Masuk Dashboard demo operator, lakukan QC pada batch dan setujui Grade A.</li><li>Ubah status pesanan sampai Completed.</li><li>Lihat bagi hasil di Dashboard dan indikator di Impact.</li></ol>
+<a class="btn gold" href="{{ url_for('demo_operator') }}">Masuk Dashboard Demo</a></div>
+<p class="note">Semua data adalah sintetis. Dashboard operator berisi data demo bersama; gunakan tombol reset untuk mengulang. Prototype akademik, bukan produksi.</p>
+</div>{% endblock %}

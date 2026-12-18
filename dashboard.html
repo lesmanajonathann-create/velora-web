@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% from "_macros.html" import status_form with context %}
+{% block title %}VELORA Connect{% endblock %}
+{% block content %}<div class="wrap sec">
+{% if locked %}<div class="narrow center"><h1 class="pg">VELORA Connect</h1><p>Lingkungan demo operator dengan data sintetis. Tidak memerlukan akun.</p><a class="btn pri" href="{{ url_for('demo_operator') }}">Masuk sebagai Operator Demo</a></div>
+{% else %}
+<div class="row between"><h1 class="pg">VELORA Connect</h1>
+<form method="post" action="{{ url_for('reset') }}" onsubmit="return confirm('Reset semua data demo? Tindakan ini tidak dapat dibatalkan.')"><input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn ghost sm">Reset Demo</button></form></div>
+<p class="tag">Demo operator · data sintetis · dibagikan di seluruh pengunjung demo</p>
+<div class="kpis">
+ <div><b class="num">{{ m.supply }}</b><span>Pasokan masuk</span></div><div><b class="num">{{ m.pending_qc }}</b><span>Menunggu QC</span></div>
+ <div><b class="num">{{ m.approved }}</b><span>Inventori disetujui</span></div><div><b class="num">{{ m.active }}</b><span>Reservasi/pesanan aktif</span></div>
+ <div><b class="num">{{ m.completed }}</b><span>Transaksi selesai</span></div><div><b class="num">{{ m.gmv|rp }}</b><span>Nilai transaksi (GMV)</span></div>
+ <div><b class="num">{{ m.owner|rp }}</b><span>Payout pemilik (bukan pendapatan VELORA)</span></div><div><b class="num">{{ m.commission|rp }}</b><span>Komisi VELORA</span></div></div>
+
+<h2 id="batches">Batch Pasokan</h2><div class="scroll"><table class="tbl"><tr><th>Kode</th><th>Mitra</th><th>Bunga</th><th>Volume</th><th>Status</th><th>Aksi</th></tr>
+{% for b in batches %}<tr><td>{{ b.batch_code }}</td><td>{{ b.partner }}</td><td>{{ b.flower_type }}</td><td>{{ b.volume }}</td><td>{{ b.status }}</td>
+<td><a class="btn sm" href="{{ url_for('quality', bid=b.id) }}">QC</a>
+{% if b.status!='Inventory Approved' %}<form method="post" action="{{ url_for('batch_status') }}" class="inline"><input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="id" value="{{ b.id }}"><select name="status" aria-label="Status batch">{% for s in batch_statuses %}<option {{ 'selected' if s==b.status }}>{{ s }}</option>{% endfor %}</select><button class="btn sm">Ubah</button></form>{% endif %}</td></tr>{% endfor %}</table></div>
+
+<h2 id="reservations">Reservasi</h2><div class="scroll"><table class="tbl"><tr><th>ID</th><th>Pemesan</th><th>Volume</th><th>Estimasi</th><th>Ketersediaan</th><th>Status</th></tr>
+{% for r in reservations %}<tr><td>{{ r.code }}</td><td>{{ r.name }}</td><td>{{ r.volume_label }}</td><td class="num">{{ r.est_value|rp }}</td><td>{{ r.availability }}</td><td>{{ status_form('reservation', r.id, r.status) }}</td></tr>{% else %}<tr><td colspan="6" class="muted">Belum ada reservasi.</td></tr>{% endfor %}</table></div>
+
+<h2 id="orders">Pesanan (Simulasi Checkout)</h2><div class="scroll"><table class="tbl"><tr><th>ID</th><th>Item</th><th>Subtotal</th><th>Status</th></tr>
+{% for o in orders %}<tr><td>{{ o.code }}</td><td>{{ o['items'] }}</td><td class="num">{{ o.subtotal|rp }}</td><td>{{ status_form('order', o.id, o.status) }}</td></tr>{% else %}<tr><td colspan="4" class="muted">Belum ada pesanan.</td></tr>{% endfor %}</table></div>
+
+<h2 id="qc">Hasil QC</h2><div class="scroll"><table class="tbl"><tr><th>Batch</th><th>Skor</th><th>Grade</th><th>Rute</th><th>Disetujui</th></tr>
+{% for q in qcs %}<tr><td>{{ q.batch_code }}</td><td>{{ q.score }}</td><td>{{ q.grade }}</td><td>{{ q.route }}</td><td>{{ 'Ya' if q.approved else '-' }}</td></tr>{% else %}<tr><td colspan="5" class="muted">Belum ada hasil QC.</td></tr>{% endfor %}</table></div>
+
+<h2 id="transactions">Transaksi</h2><div class="scroll"><table class="tbl"><tr><th>ID</th><th>Ref</th><th>GMV</th><th>Payout pemilik 65%</th><th>Komisi 35%</th><th>Status</th></tr>
+{% for t in txs %}<tr><td>{{ t.code }}</td><td>{{ t.ref_type }}#{{ t.ref_id }}</td><td class="num">{{ t.gmv|rp }}</td><td class="num">{{ t.owner_payout|rp }}</td><td class="num">{{ t.commission|rp }}</td><td>{{ t.status }}</td></tr>{% else %}<tr><td colspan="6" class="muted">Belum ada transaksi.</td></tr>{% endfor %}</table></div>
+
+<h2>Simulasi Keuangan (Asumsi, bukan hasil)</h2>
+<p class="note">Asumsi dari BMC: GMV/batch {{ fin.gmv|rp }} (24 buket × Rp150.000). Pendapatan VELORA = komisi 35% saja; payout pemilik tidak dihitung sebagai pendapatan. Atelier &amp; langganan di luar break-even.</p>
+<div class="kpis"><div><b class="num">{{ fin.revenue|rp }}</b><span>Komisi / batch (35%)</span></div><div><b class="num">{{ fin.var|rp }}</b><span>Biaya variabel / batch</span></div>
+<div><b class="num">{{ fin.contrib|rp }}</b><span>Kontribusi / batch</span></div><div><b class="num">{{ fin.bep }}</b><span>BEP batch/bulan (biaya tetap {{ fin.fixed|rp }})</span></div><div><b class="num">{{ fin.margin }}%</b><span>Margin kontribusi</span></div></div>
+<div class="charts"><div><canvas id="ch-split" aria-label="Pembagian hasil"></canvas></div><div><canvas id="ch-cost" aria-label="Biaya variabel"></canvas></div><div><canvas id="ch-bep" aria-label="Sensitivitas BEP"></canvas></div></div>
+<script>window.CH={split:[{{ fin.owner }},{{ fin.revenue }}],cost:{{ var|tojson }},bep:{{ sens|tojson }}};</script>
+{% endif %}</div>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script><script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

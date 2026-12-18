@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}VELORA Quality{% endblock %}
+{% block content %}<div class="wrap sec narrow"><a class="back" href="{{ url_for('dashboard') }}"><i data-lucide="arrow-left"></i> Dashboard</a>
+<h1 class="pg">VELORA Quality</h1>
+<p><b>{{ b.batch_code }}</b> · {{ b.partner }} · {{ b.flower_type }} · {{ b.volume }}</p>
+<p class="note">Ambang Grade (A ≥80, B 60-79, C &lt;60) adalah asumsi awal dan perlu validasi ilmiah &amp; operasional. Bobot sama untuk lima indikator.</p>
+<form method="post" class="stack" id="qc-form"><input type="hidden" name="csrf" value="{{ csrf }}">
+{% for k,l in [('visual','Kesegaran visual'),('petal','Keutuhan kelopak'),('stem','Kondisi batang'),('hydration','Hidrasi'),('clean','Kebersihan')] %}
+<label>{{ l }}: <b id="o-{{ k }}">70</b><input type="range" min="0" max="100" value="70" name="{{ k }}" data-qc></label>{% endfor %}
+<div class="scorebox">Skor QC <b id="qc-score">70</b> · Grade <b id="qc-grade">B</b><p id="qc-route" class="small muted"></p></div>
+<label class="check"><input type="checkbox" name="rejected" id="rej"> Tolak material (override wajib)</label>
+<label id="rej-reason" hidden>Alasan penolakan<select name="reason"><option value="">Pilih alasan</option><option>Kontaminasi</option><option>Jamur</option><option>Kerusakan berat</option><option>Material tidak sesuai</option></select></label>
+<label>Inspektur<input name="inspector" value="Operator demo" maxlength="60"></label>
+<div class="nav-btns"><button class="btn ghost" name="approve" value="0">Simpan hasil</button><button class="btn pri" name="approve" value="1" id="approve-btn">Simpan &amp; setujui inventori</button></div>
+</form>
+{% if hist %}<h2>Riwayat</h2><table class="tbl"><tr><th>Waktu</th><th>Skor</th><th>Grade</th><th>Disetujui</th></tr>{% for h in hist %}<tr><td>{{ h.created_at }}</td><td>{{ h.score }}</td><td>{{ h.grade }}</td><td>{{ 'Ya' if h.approved else '-' }}</td></tr>{% endfor %}</table>{% endif %}
+</div>{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>{% endblock %}

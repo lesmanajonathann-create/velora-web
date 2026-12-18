@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block content %}<div class="wrap sec detail">
+<a class="back" href="{{ url_for('marketplace') }}"><i data-lucide="arrow-left"></i> Marketplace</a>
+<div class="dgrid">
+ <img class="dimg" src="{{ product_img(p.slug) }}" alt="{{ p.name }}">
+ <div>
+  <h1 class="pg">{{ p.name }}</h1>
+  <div class="row"><span class="chip">Grade {{ p.grade }}</span><span class="st st-{{ p.status|replace(' ','-') }}">{{ p.status }}</span><span class="tag">Inventori demo</span></div>
+  <p class="price num">{{ p.price|rp }}</p>
+  <p>{{ p.description }}</p>
+  {% if p.status in ('Estimasi Pasokan','Menunggu QC') %}<p class="note">Belum lolos QC: ini estimasi pasokan, bukan stok pasti.</p>{% endif %}
+  <p class="note">Ketersediaan akhir bergantung pada hasil pemeriksaan kualitas.</p>
+  {% if p.category=='Atelier' %}<p class="note">Produk kreatif Grade B (bukan bunga segar). Atelier = ekstensi eksperimental, di luar break-even inti.</p>{% endif %}
+  <dl class="specs">
+   <dt>Jenis bunga</dt><dd>{{ p.flower_type }}</dd><dt>Kondisi</dt><dd>{{ p.condition_note }}</dd>
+   <dt>Estimasi ketersediaan</dt><dd>{{ p.stock }} unit (simulasi)</dd><dt>Jendela pengiriman</dt><dd>{{ p.window }}</dd>
+   <dt>Asal</dt><dd>{{ p.origin }}</dd><dt>Perawatan</dt><dd>{{ p.care }}</dd>
+  </dl>
+  <div class="buy"><div class="qty"><button type="button" data-q="-1" aria-label="Kurangi">−</button><input id="qty" value="1" readonly aria-label="Jumlah"><button type="button" data-q="1" aria-label="Tambah">+</button></div>
+  <button class="btn pri" id="add-detail" data-add="{{ p.id }}" {{ 'disabled' if p.status=='Habis' }}>{{ 'Habis' if p.status=='Habis' else 'Tambah / Reservasi' }}</button></div>
+ </div></div></div>{% endblock %}

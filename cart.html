@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Keranjang{% endblock %}
+{% block content %}<div class="wrap sec narrow"><h1 class="pg">Keranjang</h1>
+<div id="cart-empty" class="empty" hidden><i data-lucide="shopping-cart"></i><p>Keranjang masih kosong.</p><a class="btn pri" href="{{ url_for('marketplace') }}">Ke Marketplace</a></div>
+<div id="cart-box" hidden><div id="cart-items"></div>
+ <dl class="totals"><dt>Subtotal</dt><dd id="t-sub" class="num"></dd><dt>Estimasi ongkir</dt><dd id="t-fee" class="num"></dd><dt class="big">Total transaksi</dt><dd id="t-tot" class="num big"></dd></dl>
+ <p class="tag">Simulasi checkout — tidak ada pembayaran aktual. Harga &amp; ketersediaan divalidasi ulang di server.</p>
+ <p class="note">Produk dengan status Estimasi Pasokan / Menunggu QC bersifat bersyarat sampai lolos QC.</p>
+ <button class="btn pri block" id="checkout">Selesaikan Simulasi Checkout</button><p class="err-msg" id="cart-err" role="alert"></p></div></div>{% endblock %}
+{% block scripts %}<script>window.PRODS={{ prods|tojson }};window.FEE={{ fee }};</script><script src="{{ url_for('static', filename='js/cart.js') }}"></script>{% endblock %}

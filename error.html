@@ -1,0 +1,3 @@
+{% extends "base.html" %}
+{% block title %}Terjadi kendala{% endblock %}
+{% block content %}<div class="wrap sec narrow center"><h1 class="pg">{{ e.code }}</h1><p>{{ e.description }}</p><a class="btn pri" href="{{ url_for('index') }}">Kembali ke Beranda</a></div>{% endblock %}

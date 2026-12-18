@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Jual Bunga Sisa{% endblock %}
+{% block content %}<div class="wrap sec narrow"><h1 class="pg">Jual Bunga Sisa</h1>
+<p class="muted">Untuk florist, wedding organizer, event organizer, dan venue. Skema bagi hasil: 65% pemilik bunga, 35% komisi VELORA (dari GMV transaksi yang selesai).</p>
+{% if errors %}<div class="flash err"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" enctype="multipart/form-data" class="stack">
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<label>Nama mitra<input name="partner" required maxlength="80" value="{{ v.partner }}"></label>
+<label>Jenis mitra<select name="kind" required>{% for k in ['Florist','Wedding organizer','Event organizer','Venue'] %}<option {{ 'selected' if v.kind==k }}>{{ k }}</option>{% endfor %}</select></label>
+<label>Jenis acara<select name="event_type" required>{% for e in events %}<option {{ 'selected' if v.event_type==e }}>{{ e }}</option>{% endfor %}</select></label>
+<label>Tanggal acara<input type="date" name="event_date" required value="{{ v.event_date }}"></label>
+<label>Lokasi acara<input name="location" required value="{{ v.location }}"></label>
+<label>Waktu pembongkaran dekorasi<input name="teardown" required value="{{ v.teardown }}" placeholder="Contoh: 23:00"></label>
+<label>Jenis bunga<input name="flowers" required value="{{ v.flowers }}" placeholder="Contoh: hydrangea, lily"></label>
+<label>Estimasi volume<input name="volume" required value="{{ v.volume }}" placeholder="Contoh: ±300 tangkai"></label>
+<label>Kondisi awal<input name="condition" required value="{{ v.condition }}" placeholder="Segar / sebagian layu"></label>
+<label>Collection window<input name="window" required value="{{ v.window }}" placeholder="Contoh: 23:00-01:00"></label>
+<label>Foto bunga (opsional, JPG/PNG/WEBP maks 3 MB)<input type="file" name="image" accept=".jpg,.jpeg,.png,.webp"></label>
+<label class="check"><input type="checkbox" name="consent" required> Saya berwenang dan menyetujui redistribusi bunga ini.</label>
+<label class="check"><input type="checkbox" name="share" required> Saya menyetujui skema bagi hasil yang diusulkan.</label>
+<button class="btn pri block">Kirim Pasokan</button></form></div>{% endblock %}

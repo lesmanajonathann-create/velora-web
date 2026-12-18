@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Konfirmasi{% endblock %}
+{% block content %}<div class="wrap sec narrow center">
+<i data-lucide="check-circle-2" class="big-ic"></i>
+<h1 class="pg">{{ 'Pasokan diterima' if kind=='supply_batches' else 'Reservasi diterima' if kind=='reservations' else 'Simulasi checkout berhasil' }}</h1>
+<p class="muted">ID Anda</p><p class="code">{{ code }}</p>
+{% if kind=='reservations' %}<p>Status awal: <b>{{ r.status }}</b> · ketersediaan: <b>{{ r.availability }}</b>. Estimasi nilai {{ r.est_value|rp }}.</p>
+{% elif kind=='orders' %}<p>Total {{ r.total|rp }} (subtotal {{ r.subtotal|rp }} + ongkir {{ r.delivery_fee|rp }}). Status: <b>{{ r.status }}</b>.</p>
+{% else %}<p>Status: <b>{{ r.status }}</b>. Tim akan memverifikasi persetujuan dan collection window.</p>{% endif %}
+<p class="note">Ketersediaan akhir bergantung pada hasil pemeriksaan kualitas. Prototype — tidak ada pembayaran aktual.</p>
+<div class="cta c"><a class="btn pri" href="{{ url_for('orders') }}">Lihat Pesanan Saya</a><a class="btn ghost" href="{{ url_for('index') }}">Beranda</a></div></div>{% endblock %}

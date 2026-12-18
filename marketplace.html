@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% from "_macros.html" import card with context %}
+{% block title %}Marketplace{% endblock %}
+{% block content %}<div class="wrap sec">
+<h1 class="pg">Marketplace</h1>
+<p class="muted">Bunga hasil kurasi dari berbagai acara, dengan kondisi dan kualitas yang dijelaskan secara transparan.</p>
+<p class="tag">Seluruh produk adalah inventori demonstrasi · Ketersediaan akhir bergantung pada hasil pemeriksaan kualitas.</p>
+<form class="filters" method="get" id="mp-form"><input type="hidden" name="cat" value="{{ cat }}">
+ <input type="search" name="q" value="{{ q }}" placeholder="Cari bunga..." aria-label="Cari">
+ <select name="sort" aria-label="Urutkan" onchange="this.form.submit()">
+  {% for v,l in [('terbaru','Terbaru'),('termurah','Harga terendah'),('termahal','Harga tertinggi'),('ketersediaan','Ketersediaan')] %}<option value="{{ v }}" {{ 'selected' if sort==v }}>{{ l }}</option>{% endfor %}
+ </select><button class="btn sm">Cari</button></form>
+<div class="chips">{% for c in cats %}<a class="pill {{ 'on' if c==cat }}" href="{{ url_for('marketplace', cat=c, q=q, sort=sort) }}">{{ c }}</a>{% endfor %}</div>
+{% if products %}<div class="grid">{% for p in products %}{{ card(p) }}{% endfor %}</div>
+{% else %}<div class="empty"><i data-lucide="flower"></i><p>Tidak ada produk yang cocok. Coba kategori lain.</p></div>{% endif %}
+{% if cat=='Atelier' %}<p class="note">Atelier adalah ekstensi bisnis eksperimental dan tidak dihitung dalam break-even inti.</p>{% endif %}
+</div>{% endblock %}

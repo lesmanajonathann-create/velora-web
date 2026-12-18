@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "_macros.html" import timeline with context %}
+{% block title %}Pesanan Saya{% endblock %}
+{% block content %}<div class="wrap sec narrow"><h1 class="pg">Pesanan Saya</h1>
+<p class="tag">Sesi demo: hanya menampilkan data dari browser ini.</p>
+{% if not orders and not reservations and not batches %}<div class="empty"><i data-lucide="package"></i><p>Belum ada pesanan.</p><a class="btn pri" href="{{ url_for('reservation') }}">Buat Reservasi</a></div>{% endif %}
+{% for o in orders %}<article class="ocard"><div class="row between"><b>{{ o.code }}</b><span class="num">{{ o.total|rp }}</span></div>
+ <p class="muted small">{% for i in o['items'] %}{{ i.name }} ×{{ i.qty }}{{ ', ' if not loop.last }}{% endfor %}</p>{{ timeline(o.status) }}</article>{% endfor %}
+{% for r in reservations %}<article class="ocard"><div class="row between"><b>{{ r.code }}</b><span class="num">≈ {{ r.est_value|rp }}</span></div>
+ <p class="muted small">{{ r.event_type }} · {{ r.volume_label }} · {{ r.area }} · <b>{{ r.availability }}</b></p>{{ timeline(r.status) }}</article>{% endfor %}
+{% for b in batches %}<article class="ocard"><div class="row between"><b>{{ b.batch_code }}</b><span class="st">{{ b.status }}</span></div><p class="muted small">Pasokan: {{ b.flower_type }} · {{ b.volume }}</p></article>{% endfor %}
+</div>{% endblock %}

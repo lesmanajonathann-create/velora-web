@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="csrf" content="{{ csrf }}">
+<title>{% block title %}VELORA{% endblock %} · VELORA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+<script src="https://unpkg.com/lucide@latest" defer></script>
+</head>
+<body>
+{% set ep = request.endpoint %}
+<header class="topbar"><div class="wrap bar">
+  <a class="brand" href="{{ url_for('index') }}" aria-label="VELORA">
+    {% if logo %}<img class="logo-img" src="{{ logo }}" alt="VELORA">{% else %}<i data-lucide="flower-2"></i><span>VELORA</span>{% endif %}
+  </a>
+  <nav class="desk-nav" aria-label="Utama">
+    <a href="{{ url_for('marketplace') }}" class="{{ 'on' if ep=='marketplace' }}">Marketplace</a>
+    <a href="{{ url_for('index') }}#cara-kerja">Cara Kerja</a>
+    <a href="{{ url_for('sell') }}" class="{{ 'on' if ep=='sell' }}">Jual Bunga</a>
+    <a href="{{ url_for('impact_page') }}" class="{{ 'on' if ep=='impact_page' }}">Impact</a>
+    <a href="{{ url_for('dashboard') }}" class="{{ 'on' if ep=='dashboard' }}">VELORA Connect</a>
+  </nav>
+  <div class="bar-actions">
+    <a class="icon-btn" href="{{ url_for('cart') }}" aria-label="Keranjang"><i data-lucide="shopping-cart"></i><span class="badge" id="cart-badge" hidden>0</span></a>
+    <button class="icon-btn menu-btn" id="menu-btn" aria-label="Menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+  </div>
+</div>
+<nav class="mob-menu" id="mob-menu" hidden>
+  <a href="{{ url_for('sell') }}">Jual Bunga Sisa</a><a href="{{ url_for('index') }}#cara-kerja">Cara Kerja</a>
+  <a href="{{ url_for('impact_page') }}">Impact</a><a href="{{ url_for('dashboard') }}">VELORA Connect (demo operator)</a>
+</nav></header>
+<main>
+{% with m = get_flashed_messages(with_categories=true) %}{% for c, t in m %}<div class="flash {{ c }}" role="status">{{ t }}</div>{% endfor %}{% endwith %}
+{% block content %}{% endblock %}
+</main>
+<footer class="foot"><div class="wrap">
+  <p class="serif">Beauty is fleeting. Value doesn't have to be.</p>
+  <p class="muted small">VELORA · Tim Immunia, ITB · IEF 2026 · Prototype — Data Simulasi. Tidak ada pembayaran aktual.</p>
+</div></footer>
+<nav class="bottom-nav" aria-label="Navigasi bawah">
+  <a href="{{ url_for('index') }}" class="{{ 'on' if ep=='index' }}"><i data-lucide="home"></i>Beranda</a>
+  <a href="{{ url_for('marketplace') }}" class="{{ 'on' if ep in ('marketplace','product') }}"><i data-lucide="shopping-bag"></i>Marketplace</a>
+  <a href="{{ url_for('reservation') }}" class="{{ 'on' if ep=='reservation' }}"><i data-lucide="calendar-days"></i>Reservasi</a>
+  <a href="{{ url_for('orders') }}" class="{{ 'on' if ep in ('orders','confirmation') }}"><i data-lucide="package"></i>Pesanan</a>
+  <a href="{{ url_for('about') }}" class="{{ 'on' if ep=='about' }}"><i data-lucide="user"></i>Profil</a>
+</nav>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body></html>

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Reservasi Pasokan{% endblock %}
+{% block content %}<div class="wrap sec narrow">
+<h1 class="pg">Reservasi Pasokan</h1>
+<ol class="progress" id="progress"><li class="on"><i>1</i><span>Detail</span></li><li><i>2</i><span>Jadwal</span></li><li><i>3</i><span>Konfirmasi</span></li></ol>
+{% if errors %}<div class="flash err"><ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>{% endif %}
+<form method="post" id="rsv-form" novalidate>
+<input type="hidden" name="csrf" value="{{ csrf }}">
+<fieldset class="step" data-step="1">
+ <label>Nama pemesan<input name="name" required maxlength="80" value="{{ v.name }}" placeholder="Nama lengkap"></label>
+ <label>Jenis acara<select name="event_type" required><option value="">Pilih jenis acara</option>{% for e in events %}<option {{ 'selected' if v.event_type==e }}>{{ e }}</option>{% endfor %}</select></label>
+ <label>Estimasi tanggal acara<input type="date" name="event_date" required value="{{ v.event_date }}"></label>
+ <label>Estimasi volume bunga<select name="volume" required><option value="">Pilih kisaran volume</option>{% for k in vols %}<option {{ 'selected' if v.volume==k }}>{{ k }}</option>{% endfor %}</select></label>
+ <label>Preferensi bunga (opsional)<input name="preference" maxlength="120" value="{{ v.preference }}" placeholder="Contoh: lily, mawar, hydrangea"></label>
+ <label>Budget<select name="budget" required><option value="">Pilih rentang budget</option>{% for b in budgets %}<option {{ 'selected' if v.budget==b }}>{{ b }}</option>{% endfor %}</select></label>
+ <label>Area pengiriman<select name="area" required><option value="">Pilih area (zona pilot Jakarta)</option>{% for a in areas %}<option {{ 'selected' if v.area==a }}>{{ a }}</option>{% endfor %}</select></label>
+</fieldset>
+<fieldset class="step" data-step="2" hidden>
+ <label>Tanggal pengiriman diinginkan<input type="date" name="deliver_date" required value="{{ v.deliver_date }}"></label>
+ <label>Jendela waktu<select name="deliver_window" required><option value="">Pilih jendela</option>{% for w in windows %}<option {{ 'selected' if v.deliver_window==w }}>{{ w }}</option>{% endfor %}</select></label>
+ <label>Metode<select name="method" required>{% for m in methods %}<option {{ 'selected' if v.method==m }}>{{ m }}</option>{% endfor %}</select></label>
+ <label>Jika bunga tidak lolos QC<select name="substitution" required>{% for s in subs %}<option {{ 'selected' if v.substitution==s }}>{{ s }}</option>{% endfor %}</select></label>
+ <label>Catatan tambahan<textarea name="notes" maxlength="200" rows="3">{{ v.notes }}</textarea></label>
+</fieldset>
+<fieldset class="step" data-step="3" hidden>
+ <div class="summary" id="summary"></div>
+ <p class="note">Ketersediaan bersyarat: ini reservasi atas <b>estimasi</b> pasokan, bukan stok terjamin. Konfirmasi final setelah QC. Jika tidak lolos, Anda akan ditawari substitusi atau refund (simulasi).</p>
+ <label class="check"><input type="checkbox" name="agree" required> Saya memahami ketersediaan bersifat bersyarat dan kebijakan substitusi/refund.</label>
+ <p class="tag">Simulasi — tidak ada pembayaran aktual.</p>
+</fieldset>
+<div class="nav-btns"><button type="button" class="btn ghost" id="prev" hidden><i data-lucide="arrow-left"></i> Kembali</button>
+<button type="button" class="btn pri" id="next">Lanjutkan <i data-lucide="arrow-right"></i></button>
+<button class="btn pri" id="submit" hidden>Kirim Reservasi</button></div>
+</form></div>{% endblock %}
+{% block scripts %}<script>window.VOLMAP={{ vols|tojson }};window.AVG={{ 150000 }};</script><script src="{{ url_for('static', filename='js/reservation.js') }}"></script>{% endblock %}

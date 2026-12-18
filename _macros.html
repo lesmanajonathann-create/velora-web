@@ -1,0 +1,24 @@
+{% macro card(p) %}
+<article class="pcard">
+  <a href="{{ url_for('product', slug=p.slug) }}" class="pimg"><img src="{{ product_img(p.slug) }}" alt="{{ p.name }}" loading="lazy"></a>
+  <button class="bm" data-bm="{{ p.id }}" aria-label="Simpan {{ p.name }}"><i data-lucide="bookmark"></i></button>
+  <div class="pbody">
+    <a href="{{ url_for('product', slug=p.slug) }}" class="pname">{{ p.name }}</a>
+    <div class="row"><span class="chip">Grade {{ p.grade }}</span><span class="st st-{{ p.status|replace(' ','-') }}">{{ p.status }}</span></div>
+    <div class="row between"><strong class="num">{{ p.price|rp }}</strong>
+      <button class="cart-fab" data-add="{{ p.id }}" aria-label="Tambah {{ p.name }} ke keranjang" {{ 'disabled' if p.status=='Habis' }}><i data-lucide="shopping-cart"></i></button></div>
+  </div>
+</article>
+{% endmacro %}
+{% macro timeline(status) %}
+{% set idx = FLOW.index(status) if status in FLOW else -1 %}
+<ol class="tl">{% for s in FLOW %}<li class="{{ 'done' if idx>=loop.index0 and idx>=0 }} {{ 'now' if idx==loop.index0 }}"><span></span>{{ s }}</li>{% endfor %}</ol>
+{% if idx<0 %}<p class="alt-status">Status: {{ status }}</p>{% endif %}
+{% endmacro %}
+{% macro status_form(kind, id, current) %}
+<form method="post" action="{{ url_for('update_status') }}" class="inline">
+  <input type="hidden" name="csrf" value="{{ csrf }}"><input type="hidden" name="kind" value="{{ kind }}"><input type="hidden" name="id" value="{{ id }}">
+  <select name="status" aria-label="Ubah status">{% for s in FLOW + ALT %}<option {{ 'selected' if s==current }}>{{ s }}</option>{% endfor %}</select>
+  <button class="btn sm">Ubah</button>
+</form>
+{% endmacro %}

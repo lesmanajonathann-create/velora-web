@@ -1,0 +1,42 @@
+{% extends "base.html" %}{% from "_macros.html" import card with context %}
+{% block title %}Beauty Beyond One Occasion{% endblock %}
+{% block content %}
+<section class="hero" {% if hero %}style="background-image:linear-gradient(90deg,rgba(23,59,48,.78),rgba(23,59,48,.15)),url('{{ hero }}')"{% endif %}>
+ <div class="wrap hero-in">
+  <h1>Beauty Beyond<br>One Occasion.</h1>
+  <p>Platform redistribusi bunga pasca-acara untuk memulihkan nilai ekonomi dan menciptakan dampak lingkungan yang lebih baik.</p>
+  <div class="cta"><a class="btn pri" href="{{ url_for('reservation') }}">Reservasi Bunga <i data-lucide="arrow-right"></i></a>
+  <a class="btn ghost" href="{{ url_for('sell') }}">Jual Bunga Sisa</a></div>
+ </div>
+</section>
+<section class="benefits wrap">
+  <div><i data-lucide="calendar-check"></i><b>Prareservasi Bersyarat</b><small>Ketersediaan final setelah QC</small></div>
+  <div><i data-lucide="shield-check"></i><b>Kualitas Terkurasi</b><small>Grade A/B/C transparan</small></div>
+  <div><i data-lucide="recycle"></i><b>Sirkular &amp; Berdampak</b><small>Hanya yang terverifikasi dihitung</small></div>
+</section>
+<section class="stats"><div class="wrap">
+  <div><strong class="serif">{{ impact.bouquets }}</strong><span>Buket Tersalurkan</span></div>
+  <div><strong class="serif">{{ impact.kg }} kg</strong><span>Limbah Bunga Dialihkan (simulasi)</span></div>
+  <div><strong class="serif">{{ impact.partners }}</strong><span>Mitra Aktif (demo)</span></div>
+  <p class="tag">Prototype — Data Simulasi · dihitung dari transaksi demo yang selesai</p>
+</div></section>
+<section class="wrap sec"><div class="sec-h"><h2>Pilihan Minggu Ini</h2><a href="{{ url_for('marketplace') }}">Lihat semua</a></div>
+ <div class="grid">{% for p in feat %}{{ card(p) }}{% endfor %}</div></section>
+<section class="wrap sec" id="cara-kerja"><h2>Cara VELORA Bekerja</h2>
+ <ol class="steps">
+  <li><b>Prareservasi</b>Pembeli memesan bersyarat sebelum acara selesai.</li>
+  <li><b>Collection</b>Bunga dikumpulkan setelah acara dengan persetujuan pemilik.</li>
+  <li><b>QC &amp; Grading</b>Lima indikator kualitas menentukan Grade A, B, atau C.</li>
+  <li><b>Redistribusi</b>Hanya Grade A yang lolos menjadi stok segar terkonfirmasi.</li>
+  <li><b>Bagi hasil</b>65% untuk pemilik bunga, 35% komisi VELORA.</li>
+ </ol></section>
+<section class="wrap sec two">
+  <div class="panel"><h3>Untuk Florist &amp; WO</h3><p>Dapatkan pendapatan tambahan dari sisa bunga tanpa harus menjual ulang sendiri.</p><a class="btn ghost" href="{{ url_for('sell') }}">Jual Bunga Sisa</a></div>
+  <div class="panel"><h3>Untuk Pembeli</h3><p>Buket dan dekorasi segar lebih terjangkau, dengan kondisi yang dijelaskan transparan.</p><a class="btn ghost" href="{{ url_for('marketplace') }}">Jelajahi Marketplace</a></div>
+</section>
+<section class="wrap sec"><h2>Siklus Hidup Bunga</h2>
+ <div class="cycle"><span>Acara</span><i data-lucide="arrow-right"></i><span>Collection</span><i data-lucide="arrow-right"></i><span>QC</span><i data-lucide="arrow-right"></i><span>A · Segar</span><span>B · Atelier</span><span>C · Organik</span></div></section>
+<section class="final"><div class="wrap"><h2>Akhir sebuah acara tidak harus menjadi akhir nilainya.</h2>
+ <a class="btn gold" href="{{ url_for('demo_operator') }}">Jelajahi Demo VELORA</a>
+ <p class="small">Alur demo: Marketplace → Reservasi → Dashboard QC → Update status → Selesaikan transaksi → Impact.</p></div></section>
+{% endblock %}

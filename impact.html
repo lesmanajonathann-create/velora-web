@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Impact{% endblock %}
+{% block content %}<div class="wrap sec"><h1 class="pg">VELORA Impact</h1>
+<p class="tag">Prototype — Data Simulasi. Dihitung dari transaksi demo yang selesai; dibatalkan/ditolak tidak dihitung.</p>
+<div class="kpis">
+ <div><b class="num">{{ m.redistributions }}</b><span>Redistribusi simulasi selesai</span></div>
+ <div><b class="num">{{ m.bouquets }}</b><span>Buket tersalurkan</span></div>
+ <div><b class="num">{{ m.kg }} kg</b><span>Berat dialihkan (simulasi 0,35 kg/buket)</span></div>
+ <div><b class="num">{{ m.value|rp }}</b><span>Nilai ekonomi dipulihkan</span></div>
+ <div><b class="num">{{ m.payouts|rp }}</b><span>Payout pemilik bunga</span></div>
+ <div><b class="num">{{ m.partners }}</b><span>Mitra demo aktif</span></div></div>
+<h2>Tingkat Bukti</h2>
+<table class="tbl"><tr><th>Tingkat</th><th>Nilai</th><th>Keterangan</th></tr>
+<tr><td>Estimasi</td><td class="num">{{ m.est_bouquets }} buket</td><td>Pipeline reservasi/pesanan aktif, belum lolos QC</td></tr>
+<tr><td>Simulasi</td><td class="num">{{ m.bouquets }} buket</td><td>Transaksi demo selesai</td></tr>
+<tr><td>Terverifikasi</td><td class="num">0</td><td>Belum ada operasi nyata atau pilot</td></tr></table>
+<p class="note">Tidak ada klaim pengurangan karbon. Setiap transaksi dihitung sekali (tanpa double counting).</p>
+<h2>Selaras dengan SDGs</h2><div class="sdg"><div class="s8"><b>8</b>Pekerjaan Layak &amp; Pertumbuhan Ekonomi</div><div class="s11"><b>11</b>Kota &amp; Permukiman Berkelanjutan</div><div class="s12"><b>12</b>Konsumsi &amp; Produksi Bertanggung Jawab</div></div>
+</div>{% endblock %}
